@@ -1,8 +1,8 @@
 <div align="center">
 
-# Home SOC Lab: Attack Simulation and Detection
+# Home SOC lab: attack simulation and detection
 
-**A working Security Operations Center built on a laptop: five real attacks from Kali Linux, detected by Wazuh, analysed in Splunk, and mapped to MITRE ATT&CK.**
+A working Security Operations Center built on a laptop: five real attacks from Kali Linux, detected by Wazuh, analysed in Splunk, and mapped to MITRE ATT&CK.
 
 ![Wazuh](https://img.shields.io/badge/SIEM-Wazuh_4.7-1565c0?style=flat-square)
 ![Splunk](https://img.shields.io/badge/SIEM-Splunk_Enterprise-000000?style=flat-square&logo=splunk&logoColor=white)
@@ -19,12 +19,12 @@
 
 | | |
 |---|---|
-| **Goal** | Practise the full blue-team loop: attack → log → detect → alert → investigate → document |
-| **SIEM stack** | Wazuh 4.7 (manager + agents) forwarding to Splunk Enterprise over syslog |
-| **Attacker / target** | Kali Linux → Metasploitable 2 (with DVWA) |
-| **Attacks simulated** | 5 (scan, SSH brute force, vsftpd backdoor, SQL injection, FTP brute force) |
-| **Detection content** | 4 custom Wazuh rules + a 5-panel Splunk dashboard |
-| **Volume** | 660+ Wazuh alerts from the port scan alone; 580+ events indexed in Splunk |
+| Goal | Practise the full blue-team loop: attack → log → detect → alert → investigate → document |
+| SIEM stack | Wazuh 4.7 (manager + agents) forwarding to Splunk Enterprise over syslog |
+| Attacker / target | Kali Linux → Metasploitable 2 (with DVWA) |
+| Attacks simulated | 5 (scan, SSH brute force, vsftpd backdoor, SQL injection, FTP brute force) |
+| Detection content | 4 custom Wazuh rules + a 5-panel Splunk dashboard |
+| Volume | 660+ Wazuh alerts from the port scan alone; 580+ events indexed in Splunk |
 
 ## Network topology
 
@@ -38,7 +38,7 @@
 │   Splunk Enterprise  ◄──── syslog forward ────  Wazuh Manager (Ubuntu 22.04)    │
 │   192.168.56.11                                 192.168.56.10                   │
 │                                                        ▲                        │
-│                                     Windows 11 host — Wazuh agent 192.168.56.1  │
+│                                     Windows 11 host, Wazuh agent 192.168.56.1   │
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -194,9 +194,9 @@ index=wazuh | timechart span=1h count by rule.level
 
 ## What I learned
 
-- **Tuning matters.** A single Nmap scan produced 660+ alerts; without grouping and custom rules, a real analyst would drown. Rule levels and correlation are what make alerts actionable.
-- **Default rules see the event, custom rules tell the story.** Built-in SIDs fired on each failed login; the custom parent rules turned them into one clear "brute force" alert.
-- **Two SIEMs, two jobs.** Wazuh was best for host-level detection; Splunk was faster for hunting and building dashboards across the same data.
+- Tuning matters. A single Nmap scan produced 660+ alerts; without grouping and custom rules, a real analyst would drown. Rule levels and correlation are what make alerts actionable.
+- Default rules see the event, custom rules tell the story. Built-in SIDs fired on each failed login; the custom parent rules turned them into one clear "brute force" alert.
+- Two SIEMs, two jobs. Wazuh was best for host-level detection; Splunk was faster for hunting and building dashboards across the same data.
 
 ## Skills demonstrated
 
@@ -216,6 +216,6 @@ Every attack in this repository ran inside an isolated host-only network against
 
 <div align="center">
 
-**[Rajul Gupta](https://github.com/rajul97)** · SOC Analyst · London · [LinkedIn](https://linkedin.com/in/rajul-gupta-5b87a0188/)
+[Rajul Gupta](https://github.com/rajul97) · SOC Analyst · London · [LinkedIn](https://linkedin.com/in/rajul-gupta-5b87a0188/)
 
 </div>

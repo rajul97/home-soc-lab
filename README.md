@@ -24,7 +24,7 @@ A working Security Operations Center built on a laptop: five real attacks from K
 | Attacker / target | Kali Linux → Metasploitable 2 (with DVWA) |
 | Attacks simulated | 5 (scan, SSH brute force, vsftpd backdoor, SQL injection, FTP brute force) |
 | Detection content | 4 custom Wazuh rules + a 5-panel Splunk dashboard |
-| Volume | 660+ Wazuh alerts from the port scan alone; 580+ events indexed in Splunk |
+| Volume | Hundreds of Wazuh alerts from the port scan alone; 580+ events indexed in Splunk |
 
 ## Network topology
 
@@ -61,7 +61,7 @@ A working Security Operations Center built on a laptop: five real attacks from K
 
 | # | Attack | Tool | MITRE ATT&CK | Detected by |
 |---|---|---|---|---|
-| 1 | Network port scan | Nmap `-sS` | [T1046](https://attack.mitre.org/techniques/T1046/) Network Service Discovery | Rule 100002 + 660+ alerts |
+| 1 | Network port scan | Nmap `-sS` | [T1046](https://attack.mitre.org/techniques/T1046/) Network Service Discovery | Rule 100002 |
 | 2 | SSH brute force | Hydra | [T1110.001](https://attack.mitre.org/techniques/T1110/001/) Password Guessing | Rule 100001 |
 | 3 | vsftpd 2.3.4 backdoor → root shell | Metasploit | [T1190](https://attack.mitre.org/techniques/T1190/) Exploit Public-Facing Application | Rule 100004 (root login) |
 | 4 | SQL injection on DVWA | SQLMap | [T1190](https://attack.mitre.org/techniques/T1190/) Exploit Public-Facing Application | Web attack events |
@@ -73,7 +73,7 @@ A working Security Operations Center built on a laptop: five real attacks from K
 ```bash
 nmap -sS 192.168.56.104
 ```
-Found FTP (21), SSH (22), HTTP (80) and many legacy services. Wazuh raised 660+ alerts for the scan.
+Found FTP (21), SSH (22), HTTP (80) and many legacy services. Wazuh raised hundreds of alerts for that one scan.
 
 <p align="center"><img src="01-nmap-kali.png" width="48%"/> <img src="02-nmap-wazuh.png" width="48%"/></p>
 </details>
@@ -194,7 +194,7 @@ index=wazuh | timechart span=1h count by rule.level
 
 ## What I learned
 
-- Tuning matters. A single Nmap scan produced 660+ alerts; without grouping and custom rules, a real analyst would drown. Rule levels and correlation are what make alerts actionable.
+- Tuning matters. A single Nmap scan produced hundreds of alerts; without grouping and custom rules, a real analyst would drown. Rule levels and correlation are what make alerts actionable.
 - Default rules see the event, custom rules tell the story. Built-in SIDs fired on each failed login; the custom parent rules turned them into one clear "brute force" alert.
 - Two SIEMs, two jobs. Wazuh was best for host-level detection; Splunk was faster for hunting and building dashboards across the same data.
 
@@ -216,6 +216,6 @@ Every attack in this repository ran inside an isolated host-only network against
 
 <div align="center">
 
-[Rajul Gupta](https://github.com/rajul97) · SOC Analyst · London · [LinkedIn](https://linkedin.com/in/rajul-gupta-5b87a0188/)
+[Rajul Gupta](https://github.com/rajul97) · SOC Analyst · London · [LinkedIn](https://linkedin.com/in/rajulgupta-cybersecurity/)
 
 </div>
